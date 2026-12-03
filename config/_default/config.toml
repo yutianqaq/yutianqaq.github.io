@@ -1,6 +1,6 @@
 # Change baseurl before deploy
 baseurl = "https://yutianqaq.github.com"
-languageCode = "en-us"
+locale: "en-us"
 title = "yutian's blog"
 
 # Theme i18n support

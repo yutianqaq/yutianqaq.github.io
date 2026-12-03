@@ -39,10 +39,6 @@ jobs:
                   hugo-version: "latest"
                   extended: true
 
-            - name: Install Dart Sass
-              run: |
-                    npm install -g sass
-                    sass --version
             - name: Build
               run: hugo --minify --gc
 
