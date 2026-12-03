@@ -32,10 +32,9 @@ jobs:
             - name: Setup Hugo
               uses: peaceiris/actions-hugo@v2
               with:
-                  hugo-version: "latest"
+                  hugo-version: "0.155.3"
                   extended: true
 
-            # Install official standalone Dart Sass
             - name: Install Dart Sass
               run: |
                   curl -L https://github.com/sass/dart-sass/releases/download/1.108.2/dart-sass-1.108.2-linux-x64.tar.gz -o dart-sass.tar.gz
@@ -48,9 +47,7 @@ jobs:
               run: |
                   go version
                   hugo version
-                  which sass
                   sass --version
-                  ls -l /usr/local/lib/dart-sass/sass
 
             - name: Build
               run: hugo --minify --gc
