@@ -20,11 +20,9 @@ jobs:
 
             - name: Cache Hugo resources
               uses: actions/cache@v4
-              env:
-                  cache-name: cache-hugo-resources
               with:
                   path: resources
-                  key: ${{ env.cache-name }}
+                  key: cache-hugo-resources-${{ runner.os }}
 
             - name: Setup Go
               uses: actions/setup-go@v5
@@ -37,21 +35,27 @@ jobs:
                   hugo-version: "latest"
                   extended: true
 
-            - name: Setup Dart Sass
+            # Install official standalone Dart Sass
+            - name: Install Dart Sass
               run: |
-                  npm install -g sass
-                  echo "$(npm root -g)/.bin" >> $GITHUB_PATH
+                  curl -L https://github.com/sass/dart-sass/releases/download/1.108.2/dart-sass-1.108.2-linux-x64.tar.gz -o dart-sass.tar.gz
+                  tar -xzf dart-sass.tar.gz
+                  sudo mv dart-sass /usr/local/lib/dart-sass
+                  sudo chmod +x /usr/local/lib/dart-sass/sass
+                  sudo ln -sf /usr/local/lib/dart-sass/sass /usr/local/bin/sass
 
-            - name: Check versions
+            - name: Verify environment
               run: |
                   go version
                   hugo version
+                  which sass
                   sass --version
+                  ls -l /usr/local/lib/dart-sass/sass
 
             - name: Build
               run: hugo --minify --gc
 
-            - name: Deploy 🚀
+            - name: Deploy
               if: github.event_name == 'push'
               uses: JamesIves/github-pages-deploy-action@v4
               with:
